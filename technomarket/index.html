@@ -190,6 +190,60 @@ body.account-view #showcase,body.account-view #topup,body.account-view #catalogS
 .keyart-701 .cover-art,.keyart-1 .cover-art,.keyart-2 .cover-art,.keyart-94 .cover-art,.keyart-85 .cover-art,.keyart-19 .cover-art,.keyart-26 .cover-art,.keyart-82 .cover-art,.keyart-398 .cover-art,.keyart-11 .cover-art,.keyart-12 .cover-art{aspect-ratio:1}
 .keyart-44 .cover-art,.keyart-941 .cover-art,.keyart-969 .cover-art{aspect-ratio:1.9}
 .keyart-40 .cover-art{aspect-ratio:1}
+
+/* compact-catalog-v14 */
+.category-tile.market-cover .cover-foot,.feature-card.market-cover .cover-foot,.card.market-cover .product-caption{flex:1}
+
+.category-tile.market-cover,.card.market-cover,.feature-card.market-cover{
+ display:flex!important;position:relative;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:0!important;padding:0!important;min-height:0!important;
+ height:auto!important;aspect-ratio:auto!important;overflow:hidden;border-radius:16px!important;
+ background:var(--base)!important;border:1px solid #ffffff30;box-shadow:0 3px 12px #17253a16;
+}
+.market-cover.has-keyart .cover-art{
+ display:block;position:relative;overflow:hidden;width:100%;height:auto;aspect-ratio:1.75!important;
+ flex:none;background:var(--base);isolation:isolate;
+}
+.market-cover.has-keyart .cover-art:before{
+ content:"";position:absolute;inset:-12px;background:var(--keyart) center/cover no-repeat;
+ filter:blur(16px) brightness(.65);z-index:-1
+}
+.market-cover.has-keyart .cover-art:after{
+ content:"";position:absolute;inset:0;background:var(--keyart) center/contain no-repeat
+}
+.market-cover .cover-visual{
+ display:flex;align-items:center;justify-content:center;flex:none;width:100%!important;
+ height:auto!important;aspect-ratio:1.75;margin:0!important;padding:12px;
+ background:radial-gradient(ellipse at 75% 15%,#ffffff24,transparent 58%),linear-gradient(140deg,var(--accent),var(--base))
+}
+.market-cover .cover-visual img{width:auto!important;height:auto!important;max-width:72%;max-height:54%;object-fit:contain;filter:drop-shadow(0 2px 5px #0005)}
+.market-cover.has-keyart .cover-visual{display:none!important}
+.market-cover .cover-fallback{font-size:clamp(22px,3vw,40px);font-weight:750}
+.market-cover .cover-fallback[hidden]{display:none}
+.market-cover .cover-foot,.market-cover .product-caption{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:10px 12px!important;margin:0!important;width:100%;box-sizing:border-box;
+ min-height:54px;background:linear-gradient(130deg,var(--accent),var(--base));color:white
+}
+.market-cover .cover-label{display:flex;flex-direction:column;min-width:0;gap:3px}
+.market-cover .cover-foot strong,.market-cover .product-caption h3{
+ font-size:16px!important;line-height:1.25!important;font-weight:700;margin:0!important;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere
+}
+.market-cover .cover-foot small,.market-cover .cover-category{font-size:12px;color:#dce7f4;line-height:1.3}
+.market-cover .cover-foot i{flex:none;width:26px;height:26px;font-size:16px}
+.market-cover .product-caption{align-items:flex-start;flex-direction:column;gap:5px}
+.market-cover .product-caption .price{font-size:16px;color:#d2edff}
+.category-grid,#products.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;align-items:stretch}
+#featured{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,19vw,250px);grid-template-columns:none;gap:12px;align-items:stretch;overflow-x:auto}
+.menu-cover .cover-art{display:none!important}
+@media(max-width:720px){
+ .category-grid,#products.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #featured{grid-auto-columns:44vw;gap:9px}
+ .market-cover .cover-foot,.market-cover .product-caption{padding:8px 9px!important;min-height:44px}
+ .market-cover .cover-foot strong,.market-cover .product-caption h3{font-size:14px!important}
+ .market-cover .cover-foot i{width:22px;height:22px;font-size:14px}
+}
 </style></head><body>
 <header class="store-head"><div class="head-inner">
 <div class="utility"><span>🇷🇺 &nbsp;Рубли (RUB) · Русский</span><span>Цифровой маркет</span></div>
@@ -330,7 +384,7 @@ function coverPalette(name){
 function decorateCover(el,name,logo,id){
  let [accent,base]=coverPalette(name);el.classList.add('market-cover');
  el.style.setProperty('--accent',accent);el.style.setProperty('--base',base);
- if(id&&[321,987,54,46,68,50,13,49,45,44,941,969,40,47,55,61,91,57,701,1,2,94,85,19,26,82,398,11,12].includes(id)){
+ if(id&&[321,987,54,46,68,50,13,49,45,44,941,969,40,47,55,61,91,57,701,1,94,398,11].includes(id)){
   el.classList.add('keyart-'+id,'has-keyart');let art=node('span','','cover-art');art.setAttribute('aria-hidden','true');el.append(art)
  }
  let visual=node('span','','cover-visual');
@@ -343,7 +397,7 @@ function renderCats(list){
  let el=$('cats');el.replaceChildren();for(let c of list.sort((a,b)=>a.name.localeCompare(b.name,'ru'))){
   let b=button('',()=>select(c),'category-tile');decorateCover(b,c.name,c.logo,c.id);
   let count=cats.filter(x=>x.parent_id===c.id).length;
-  b.append(node('strong',c.name));let foot=node('span','','cover-foot');foot.append(node('small',count?count+' разделов':'Открыть'),node('i','→'));b.append(foot);el.append(b)
+  let foot=node('span','','cover-foot'),label=node('span','','cover-label');label.append(node('strong',c.name));if(count)label.append(node('small','Подразделы: '+count));foot.append(label,node('i','→'));b.append(foot);el.append(b)
  }
 }
 function showCatalog(){
@@ -357,7 +411,7 @@ function renderProducts(){
  let grid=$('products');grid.replaceChildren();let q=norm($('productSearch').value),matches=products.filter(p=>norm(p.name).includes(q));
  for(let p of matches){
   let category=byId(selected),b=button('',()=>details(p),'card');decorateCover(b,category?.name||p.name,p.logo||category?.logo,category?.id);
-  b.append(node('small',category?.name||'','cover-category'),node('h3',p.name),node('span',money(p.price),'price'));grid.append(b)
+  let caption=node('span','','product-caption');caption.append(node('small',category?.name||'','cover-category'),node('h3',p.name),node('span',money(p.price),'price'));b.append(caption);grid.append(b)
  }
  if(!matches.length)grid.append(node('p','Вариантов нет','muted'))
 }
@@ -437,7 +491,7 @@ function renderStore(){
  let feature=$('featured');feature.replaceChildren();
  for(let [i,id] of featuredIds.entries()){let c=byId(id);if(!c)continue;
   let b=button('',()=>jumpCatalog(c),'feature-card');decorateCover(b,c.name,c.logo,c.id);
-  b.append(node('strong',c.name.replace(' игры','')),node('small','Открыть категорию →'));feature.append(b)
+  let foot=node('span','','cover-foot');foot.append(node('strong',c.name.replace(' игры','')),node('i','→'));b.append(foot);feature.append(b)
  }
  renderTop()
 }
