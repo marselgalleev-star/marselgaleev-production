@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТехноМаркет — цифровые товары</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f3f7ff;color:#10224b}header{background:#fff;border-bottom:1px solid #dce6fa;padding:16px max(5%,calc((100vw - 1300px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#2357d8}strong.brand{font-size:23px;letter-spacing:-1px;color:#164dcc}.hero{padding:42px 5%;background:linear-gradient(115deg,#fff 5%,#dceaff 65%,#bad6ff);border-bottom:1px solid #d0e0ff}.hero h1{font-size:clamp(34px,6vw,72px);line-height:1.04;letter-spacing:-.06em;margin:0 0 12px;color:#123caa}.hero p{margin:0;max-width:680px;color:#395687}main{max-width:1430px;margin:auto;padding:26px 5% 60px}.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}aside,.panel{background:#fff;border:1px solid #dce6fa;border-radius:20px;padding:18px;min-width:0}input{width:100%;border:1px solid #bdceec;border-radius:12px;padding:12px;font:inherit;color:inherit;background:white}h2,h3{line-height:1.2}h2{margin:0 0 16px}button{font:inherit;cursor:pointer;color:inherit}#categories{max-height:68vh;overflow:auto;margin-top:12px}button.cat{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:9px 10px;font-size:14px}button.cat:hover,button.cat.active{background:#e5efff;color:#164dcc}button.cat.child{padding-left:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.card{border:1px solid #dce6fa;border-radius:16px;padding:16px;background:linear-gradient(145deg,#fff,#f3f7ff);overflow:hidden}.card img,.placeholder{height:88px;width:88px;object-fit:contain;border-radius:16px}.placeholder{display:grid;place-items:center;background:#e1edff;font-size:34px}.card h3{margin:12px 0 6px;font-size:17px}.price{font-weight:750;color:#164dcc;font-size:20px}.muted{color:#526685;font-size:14px}.notice{padding:12px 0;color:#526685}.toolbar{margin-bottom:16px}footer{padding:20px 5%;background:white;border-top:1px solid #dce6fa}@media(max-width:720px){.layout{grid-template-columns:1fr}#categories{max-height:230px}.hero{padding:30px 5%}}
+</style></head><body>
+<header><strong class="brand">✦ ТехноМаркет</strong><a href="/tehnochat/">ТехноЧат</a></header>
+<section class="hero"><h1>ТехноМаркет</h1><p>Каталог цифровых товаров, подписок и пополнений. Выберите категорию, чтобы посмотреть доступные предложения.</p></section>
+<main><div class="layout"><aside><h2>Категории</h2><input id="search" placeholder="Поиск категории" aria-label="Поиск категории"><div id="categories" aria-label="Категории"></div></aside>
+<section class="panel"><h2 id="heading">Каталог</h2><div class="toolbar"><input id="productSearch" placeholder="Поиск в категории" aria-label="Поиск товаров" hidden></div><div id="status" role="status" class="notice">Загружаем категории…</div><div id="products" class="grid"></div></section></div></main>
+<footer class="muted">ТехноМаркет · Цены указаны на момент обновления каталога. Покупки пока недоступны.</footer>
+<script>
+const base='/technomarket/data';
+const el=id=>document.getElementById(id);
+let cats=[], selected=null, items=[], request=0;
+const norm=s=>String(s||'').toLocaleLowerCase('ru').replaceAll('ё','е');
+async function get(path){let r=await fetch(base+(path==='/categories'?'/categories.json':'/'+path.split('/')[2]+'.json'));if(!r.ok)throw Error();return r.json()}
+function categories(){
+ const q=norm(el('search').value), list=el('categories');list.replaceChildren();
+ const matches=cats.filter(c=>norm(c.name).includes(q));
+ const byId=new Map(cats.map(c=>[c.id,c]));
+ const depth=c=>{let n=0, seen=new Set([c.id]);while(byId.has(c.parent_id)&&!seen.has(c.parent_id)&&n<5){seen.add(c.parent_id);c=byId.get(c.parent_id);n++}return n};
+ for(const c of matches){let b=document.createElement('button');b.className='cat'+(c.parent_id?' child':'')+(selected===c.id?' active':'');b.style.paddingLeft=(10+Math.min(depth(c),4)*12)+'px';b.textContent=c.name;b.onclick=()=>select(c);list.append(b)}
+ if(!matches.length)list.textContent='Ничего не найдено';
+}
+function render(){
+ let grid=el('products');grid.replaceChildren();let q=norm(el('productSearch').value);let filtered=items.filter(x=>norm(x.name).includes(q));
+ el('status').textContent=filtered.length?'Найдено: '+filtered.length:'Товары не найдены';
+ for(const x of filtered){let card=document.createElement('article');card.className='card';let pic;
+ if(x.logo){pic=document.createElement('img');pic.src=x.logo;pic.alt='';pic.loading='lazy'}else{pic=document.createElement('div');pic.className='placeholder';pic.textContent='✦'}
+ let title=document.createElement('h3');title.textContent=x.name;let price=document.createElement('div');price.className='price';price.textContent=x.price===null?'Цена недоступна':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(Number(x.price))+' '+(x.currency==='RUB'?'₽':x.currency);
+ card.append(pic,title,price);grid.append(card)}
+}
+async function select(c){
+ selected=c.id;let token=++request;categories();el('heading').textContent=c.name;el('productSearch').hidden=false;el('productSearch').value='';el('products').replaceChildren();el('status').textContent='Загружаем товары…';
+ try{let data=await get('/categories/'+c.id+'/products');if(token!==request)return;items=data;render()}catch{if(token===request)el('status').textContent='Не удалось загрузить товары. Выберите категорию ещё раз.'}
+}
+el('search').oninput=categories;el('productSearch').oninput=render;
+get('/categories').then(data=>{cats=data.sort((a,b)=>a.name.localeCompare(b.name,'ru'));categories();el('status').textContent='Выберите категорию слева или сверху на телефоне.'}).catch(()=>el('status').textContent='Каталог временно недоступен. Обновите страницу позже.');
+</script></body></html>
