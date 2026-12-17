@@ -1,40 +1,87 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ТехноМаркет — цифровые товары</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>ТехноМаркет — цифровые товары</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f3f7ff;color:#10224b}header{background:#fff;border-bottom:1px solid #dce6fa;padding:16px max(5%,calc((100vw - 1300px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:#2357d8}strong.brand{font-size:23px;letter-spacing:-1px;color:#164dcc}.hero{padding:42px 5%;background:linear-gradient(115deg,#fff 5%,#dceaff 65%,#bad6ff);border-bottom:1px solid #d0e0ff}.hero h1{font-size:clamp(34px,6vw,72px);line-height:1.04;letter-spacing:-.06em;margin:0 0 12px;color:#123caa}.hero p{margin:0;max-width:680px;color:#395687}main{max-width:1430px;margin:auto;padding:26px 5% 60px}.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}aside,.panel{background:#fff;border:1px solid #dce6fa;border-radius:20px;padding:18px;min-width:0}input{width:100%;border:1px solid #bdceec;border-radius:12px;padding:12px;font:inherit;color:inherit;background:white}h2,h3{line-height:1.2}h2{margin:0 0 16px}button{font:inherit;cursor:pointer;color:inherit}#categories{max-height:68vh;overflow:auto;margin-top:12px}button.cat{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:9px 10px;font-size:14px}button.cat:hover,button.cat.active{background:#e5efff;color:#164dcc}button.cat.child{padding-left:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.card{border:1px solid #dce6fa;border-radius:16px;padding:16px;background:linear-gradient(145deg,#fff,#f3f7ff);overflow:hidden}.card img,.placeholder{height:88px;width:88px;object-fit:contain;border-radius:16px}.placeholder{display:grid;place-items:center;background:#e1edff;font-size:34px}.card h3{margin:12px 0 6px;font-size:17px}.price{font-weight:750;color:#164dcc;font-size:20px}.muted{color:#526685;font-size:14px}.notice{padding:12px 0;color:#526685}.toolbar{margin-bottom:16px}footer{padding:20px 5%;background:white;border-top:1px solid #dce6fa}@media(max-width:720px){.layout{grid-template-columns:1fr}#categories{max-height:230px}.hero{padding:30px 5%}}
+*{box-sizing:border-box}body{margin:0;background:#f2f6ff;color:#14254b;font:16px/1.5 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #649cff;outline-offset:2px}header{background:#fff;border-bottom:1px solid #dae5fa}.bar{max-width:1440px;margin:auto;padding:14px clamp(16px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:clamp(21px,3vw,30px);letter-spacing:-.055em;color:#174bc6;white-space:nowrap}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid #c6d6f2;background:#fff;border-radius:12px;padding:9px 16px;font-weight:650}.primary{background:#2258d7;color:#fff;border-color:#2258d7}.hero{background:linear-gradient(115deg,#fff,#e1edff 65%,#c4d9ff);border-bottom:1px solid #d5e2fb}.hero>div{max-width:1440px;margin:auto;padding:clamp(24px,5vw,68px) clamp(16px,4vw,60px)}h1{font-size:clamp(34px,6vw,72px);line-height:1.04;letter-spacing:-.06em;margin:0 0 12px;color:#153b9d;overflow-wrap:anywhere}h2,h3,p{margin:0}h2{font-size:24px;line-height:1.25}h3{line-height:1.3}.hero p,.muted{color:#506487}.hero p{max-width:700px}.layout{max-width:1440px;margin:auto;padding:24px clamp(16px,4vw,60px) 60px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}.panel{background:#fff;border:1px solid #dce6fa;border-radius:20px;padding:18px;min-width:0}.panel h2{margin-bottom:14px}input,select{width:100%;border:1px solid #bdceec;border-radius:12px;padding:11px 12px;background:#fff;color:#14254b;min-width:0}.cats{display:flex;flex-direction:column;gap:3px;max-height:70vh;overflow:auto;margin-top:12px}.cat{border:0;border-radius:10px;background:transparent;text-align:left;padding:9px 10px;font-size:14px;overflow-wrap:anywhere}.cat:hover,.cat.active{background:#e5efff;color:#174bc6}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(175px,100%),1fr));gap:13px}.card{border:1px solid #dce6fa;background:linear-gradient(145deg,#fff,#f2f7ff);border-radius:16px;padding:15px;text-align:left;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,transform .15s}.card:hover{border-color:#6390ef;transform:translateY(-2px)}.card img,.placeholder{width:72px;height:72px;object-fit:contain;border-radius:14px}.placeholder{display:grid;place-items:center;background:#e2edff;font-size:30px}.card h3{font-size:17px;overflow-wrap:anywhere}.price{color:#174bc6;font-size:20px;font-weight:750}.notice{padding:10px 0;color:#506487;font-size:14px}.toolbar{margin-bottom:12px}.mobile-toggle{display:none;margin-bottom:12px}.overlay{position:fixed;inset:0;background:#13254b75;display:grid;place-items:center;padding:16px;z-index:5}.overlay[hidden]{display:none}.dialog{width:min(480px,100%);max-height:90dvh;overflow:auto;background:white;border-radius:22px;padding:22px;box-shadow:0 16px 70px #11234744}.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:14px}.close{border:0;background:#e9f0ff;border-radius:50%;width:36px;height:36px;flex:none}.form{display:grid;gap:12px}.form label{display:grid;gap:4px;font-size:14px;font-weight:600}.dialog p{overflow-wrap:anywhere}.error{color:#a12727;font-size:14px}.order{border:1px solid #dce6fa;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}.result{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:18px;text-align:center;color:#506487;background:#fff}
+@media(min-width:721px) and (max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr);gap:12px;padding-inline:16px}.panel{padding:14px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+@media(max-width:720px){.bar{padding:12px 16px}.actions .btn{padding:7px 10px;font-size:14px}.layout{display:block;padding:14px 12px 36px}.panel{padding:14px;border-radius:16px}.sidebar{margin-bottom:12px}.mobile-toggle{display:block;width:100%}.sidebar:not(.expanded) .cat-content{display:none}.cats{max-height:260px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:10px}.card h3{font-size:15px}.price{font-size:17px}.hero>div{padding:25px 16px}.dialog{padding:16px}.brand{font-size:22px}}
 </style></head><body>
-<header><strong class="brand">✦ ТехноМаркет</strong><a href="/tehnochat/">ТехноЧат</a></header>
-<section class="hero"><h1>ТехноМаркет</h1><p>Каталог цифровых товаров, подписок и пополнений. Выберите категорию, чтобы посмотреть доступные предложения.</p></section>
-<main><div class="layout"><aside><h2>Категории</h2><input id="search" placeholder="Поиск категории" aria-label="Поиск категории"><div id="categories" aria-label="Категории"></div></aside>
-<section class="panel"><h2 id="heading">Каталог</h2><div class="toolbar"><input id="productSearch" placeholder="Поиск в категории" aria-label="Поиск товаров" hidden></div><div id="status" role="status" class="notice">Загружаем категории…</div><div id="products" class="grid"></div></section></div></main>
-<footer class="muted">ТехноМаркет · Цены указаны на момент обновления каталога. Покупки пока недоступны.</footer>
+<header><div class="bar"><span class="brand">✦ ТехноМаркет</span><div class="actions"><button id="account" class="btn">Войти</button></div></div></header>
+<section class="hero"><div><h1>ТехноМаркет</h1><p>Цифровые товары, подписки и пополнения в одном каталоге.</p></div></section>
+<main class="layout"><aside class="panel sidebar" id="sidebar"><button class="btn mobile-toggle" id="toggle" aria-expanded="false">Категории</button><div class="cat-content"><h2>Категории</h2><input id="catSearch" placeholder="Поиск категории" aria-label="Поиск категории"><div id="cats" class="cats"></div></div></aside>
+<section class="panel"><h2 id="heading">Каталог</h2><div class="toolbar"><input id="productSearch" placeholder="Поиск в категории" aria-label="Поиск товаров" hidden></div><div id="status" class="notice" role="status">Загружаем каталог…</div><div id="products" class="grid"></div></section></main>
+<footer>ТехноМаркет · Цифровые товары</footer>
+<div id="overlay" class="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div id="dialogBody"></div></section></div>
 <script>
-const base='/technomarket/data';
-const el=id=>document.getElementById(id);
-let cats=[], selected=null, items=[], request=0;
+const API=location.hostname.endsWith('chatgpt.site')?'':'https://technomarket-store.pleasantdisco18.chatgpt.site';
+const $=id=>document.getElementById(id);
+let cats=[],products=[],selected=null,token=sessionStorage.getItem('market_token')||'',sales=false,pending=null,activeRequest=0,lastFocus=null;
 const norm=s=>String(s||'').toLocaleLowerCase('ru').replaceAll('ё','е');
-async function get(path){let r=await fetch(base+(path==='/categories'?'/categories.json':'/'+path.split('/')[2]+'.json'));if(!r.ok)throw Error();return r.json()}
-function categories(){
- const q=norm(el('search').value), list=el('categories');list.replaceChildren();
- const matches=cats.filter(c=>norm(c.name).includes(q));
- const byId=new Map(cats.map(c=>[c.id,c]));
- const depth=c=>{let n=0, seen=new Set([c.id]);while(byId.has(c.parent_id)&&!seen.has(c.parent_id)&&n<5){seen.add(c.parent_id);c=byId.get(c.parent_id);n++}return n};
- for(const c of matches){let b=document.createElement('button');b.className='cat'+(c.parent_id?' child':'')+(selected===c.id?' active':'');b.style.paddingLeft=(10+Math.min(depth(c),4)*12)+'px';b.textContent=c.name;b.onclick=()=>select(c);list.append(b)}
- if(!matches.length)list.textContent='Ничего не найдено';
+const money=n=>n==null?'Цена недоступна':new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'}).format(n/100);
+async function api(path,method='GET',data){let headers={};if(token)headers.Authorization='Bearer '+token;if(data!==undefined)headers['Content-Type']='application/json';let r=await fetch(API+'/api'+path,{method,headers,...(data===undefined?{}:{body:JSON.stringify(data)})});let d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка запроса');return d}
+function node(tag,text,cls){let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+function button(text,fn,cls='btn'){let b=node('button',text,cls);b.type='button';b.onclick=fn;return b}
+function modal(title){lastFocus=document.activeElement;$('dialogTitle').textContent=title;$('dialogBody').replaceChildren();$('overlay').hidden=false;$('close').focus();return $('dialogBody')}
+function close(){ $('overlay').hidden=true;if(lastFocus?.isConnected)lastFocus.focus() }
+$('close').onclick=close;$('overlay').onclick=e=>{if(e.target===$('overlay'))close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)close();if(e.key==='Tab'&&!$('overlay').hidden){let f=[...$('overlay').querySelectorAll('button,input,select,a[href]')].filter(x=>!x.disabled);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
+$('toggle').onclick=()=>{let on=$('sidebar').classList.toggle('expanded');$('toggle').setAttribute('aria-expanded',on)};
+function renderCats(){
+ let list=$('cats');list.replaceChildren();let q=norm($('catSearch').value),map=new Map(cats.map(c=>[c.id,c]));
+ let depth=c=>{let n=0,seen=new Set();while(map.has(c.parent_id)&&!seen.has(c.parent_id)&&n<4){seen.add(c.parent_id);c=map.get(c.parent_id);n++}return n};
+ let sorted=[...cats].sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ for(let c of sorted.filter(c=>norm(c.name).includes(q))){
+  let b=button(c.name,()=>select(c),'cat'+(selected===c.id?' active':''));b.style.paddingLeft=(10+depth(c)*10)+'px';list.append(b)
+ }
+ if(!list.children.length)list.textContent='Ничего не найдено'
 }
-function render(){
- let grid=el('products');grid.replaceChildren();let q=norm(el('productSearch').value);let filtered=items.filter(x=>norm(x.name).includes(q));
- el('status').textContent=filtered.length?'Найдено: '+filtered.length:'Товары не найдены';
- for(const x of filtered){let card=document.createElement('article');card.className='card';let pic;
- if(x.logo){pic=document.createElement('img');pic.src=x.logo;pic.alt='';pic.loading='lazy'}else{pic=document.createElement('div');pic.className='placeholder';pic.textContent='✦'}
- let title=document.createElement('h3');title.textContent=x.name;let price=document.createElement('div');price.className='price';price.textContent=x.price===null?'Цена недоступна':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(Number(x.price))+' '+(x.currency==='RUB'?'₽':x.currency);
- card.append(pic,title,price);grid.append(card)}
+function renderProducts(){
+ let grid=$('products');grid.replaceChildren();let q=norm($('productSearch').value),matches=products.filter(p=>norm(p.name).includes(q));
+ $('status').textContent=matches.length?'Товаров: '+matches.length:'Товары не найдены';
+ for(let p of matches){let b=button('',()=>details(p),'card'),pic;
+ if(p.logo){pic=node('img');pic.src=p.logo;pic.alt='';pic.loading='lazy'}else pic=node('span','✦','placeholder');
+ b.append(pic,node('h3',p.name),node('span',money(p.price),'price'));grid.append(b)}
 }
 async function select(c){
- selected=c.id;let token=++request;categories();el('heading').textContent=c.name;el('productSearch').hidden=false;el('productSearch').value='';el('products').replaceChildren();el('status').textContent='Загружаем товары…';
- try{let data=await get('/categories/'+c.id+'/products');if(token!==request)return;items=data;render()}catch{if(token===request)el('status').textContent='Не удалось загрузить товары. Выберите категорию ещё раз.'}
+ selected=c.id;let n=++activeRequest;renderCats();$('heading').textContent=c.name;$('productSearch').hidden=false;$('productSearch').value='';$('products').replaceChildren();$('status').textContent='Загружаем товары…';
+ $('sidebar').classList.remove('expanded');$('toggle').setAttribute('aria-expanded','false');
+ try{let p=await api('/categories/'+c.id+'/products');if(n!==activeRequest)return;products=p;renderProducts()}catch(e){if(n===activeRequest)$('status').textContent=e.message}
 }
-el('search').oninput=categories;el('productSearch').oninput=render;
-get('/categories').then(data=>{cats=data.sort((a,b)=>a.name.localeCompare(b.name,'ru'));categories();el('status').textContent='Выберите категорию слева или сверху на телефоне.'}).catch(()=>el('status').textContent='Каталог временно недоступен. Обновите страницу позже.');
+$('catSearch').oninput=renderCats;$('productSearch').oninput=renderProducts;
+function details(p){
+ let box=modal(p.name);box.append(node('p',money(p.price),'price'));if(p.description)box.append(node('p',p.description));
+ if(p.help)box.append(node('p',p.help,'muted'));
+ let form=node('form',null,'form'),inputs=[];
+ for(let f of p.fields||[]){let label=node('label',f.label),input;
+ if(f.values?.length){input=node('select');for(let v of f.values){let o=node('option',v);o.value=v;input.append(o)}}else{input=node('input');input.placeholder=f.label}
+ input.required=true;input.maxLength=500;label.append(input);form.append(label);inputs.push([f.key,input])}
+ let err=node('p','','error');let buy=node('button',sales?'Перейти к оплате':'Оплата пока не подключена','btn primary');buy.type='submit';buy.disabled=!sales||p.price==null;form.append(buy,err);
+ form.onsubmit=async e=>{e.preventDefault();let fields=inputs.map(([key,i])=>({key,value:i.value}));if(!token){pending=()=>checkout(p,fields);auth(false);return}await checkout(p,fields,err)};
+ box.append(form)
+}
+function requestKey(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}
+async function checkout(p,fields,err){
+ let key=requestKey();let box=modal('Подтверждение заказа');box.append(node('p',p.name),node('p',money(p.price),'price'));
+ let error=node('p','','error'),b=button('Оплатить',async()=>{b.disabled=true;try{let o=await api('/orders','POST',{category_id:selected,product_id:p.id,fields,request_key:key});location.href=o.payment}catch(e){error.textContent=e.message;b.disabled=false}},'btn primary');box.append(b,error)
+}
+function auth(register){
+ let box=modal(register?'Регистрация':'Вход'),form=node('form',null,'form'),email=node('input'),pass=node('input');
+ email.type='email';email.autocomplete='email';email.required=true;pass.type='password';pass.autocomplete=register?'new-password':'current-password';pass.minLength=10;pass.maxLength=128;pass.required=true;
+ for(let [label,input] of [['Email',email],['Пароль',pass]]){let l=node('label',label);l.append(input);form.append(l)}
+ let submit=node('button',register?'Создать аккаунт':'Войти','btn primary');submit.type='submit';let err=node('p','','error');form.append(submit,err);
+ form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{let r=await api(register?'/register':'/login','POST',{email:email.value,password:pass.value});token=r.token;sessionStorage.setItem('market_token',token);$('account').textContent='Личный кабинет';if(pending){let fn=pending;pending=null;await fn()}else await profile()}catch(e){err.textContent=e.message;submit.disabled=false}};
+ box.append(form,button(register?'Уже есть аккаунт? Войти':'Создать аккаунт',()=>auth(!register)))
+}
+async function profile(){
+ let box=modal('Личный кабинет');box.append(node('p','Загружаем…'));
+ try{let [u,orders]=await Promise.all([api('/me'),api('/orders')]);box.replaceChildren(node('p',u.email),node('h3','История заказов'));
+ if(!orders.length)box.append(node('p','Заказов пока нет','muted'));
+ let names={awaiting_payment:'Ожидает оплаты',paid:'Оплачен',processing:'В обработке',delivered:'Выполнен'};
+ for(let o of orders){let card=node('div',null,'order');card.append(node('strong',o.product_name),node('p',money(o.amount)+' · '+(names[o.status]||o.status)));if(o.result){try{let r=JSON.parse(o.result);if(r.code)card.append(node('p','Код: '+r.code,'result'));if(r.esim)card.append(node('p',JSON.stringify(r.esim,null,2),'result'))}catch{}}box.append(card)}
+ box.append(button('Обновить заказы',profile),button('Выйти',async()=>{try{await api('/logout','POST')}finally{token='';sessionStorage.removeItem('market_token');$('account').textContent='Войти';close()}}))
+ }catch{token='';sessionStorage.removeItem('market_token');$('account').textContent='Войти';auth(false)}
+}
+$('account').onclick=()=>token?profile():auth(false);
+(async()=>{try{let config=await api('/config');sales=config.sales;if(token){try{await api('/me');$('account').textContent='Личный кабинет'}catch{token='';sessionStorage.removeItem('market_token')}}
+ cats=await api('/categories');renderCats();$('status').textContent='Выберите категорию';
+ }catch(e){$('status').textContent='Каталог временно недоступен. Обновите страницу.'}})();
 </script></body></html>
