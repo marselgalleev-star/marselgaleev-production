@@ -175,7 +175,7 @@ h1{font-size:clamp(28px,3.6vw,48px);color:#18243b;letter-spacing:-.055em;margin:
 >
   <circle cx="12" cy="8" r="5" />
   <path d="M20 21a8 8 0 0 0-16 0" />
-</svg></b><span>Войти</span></button></div></div>
+</svg></b><span>Кабинет</span></button></div></div>
 <nav id="quickNav" class="quick-nav" aria-label="Быстрые категории"></nav>
 <div id="catalogMenu" class="menu-panel" hidden><div class="menu-head"><h2>Каталог</h2><button id="menuClose" class="btn" aria-label="Закрыть каталог">×</button></div><div id="menuFilter" class="menu-filter"></div><div id="menuGrid" class="menu-grid"></div></div>
 </div></header>
@@ -195,7 +195,7 @@ const $=id=>document.getElementById(id);
 let cats=[],products=[],selected=null,token=sessionStorage.getItem('market_token')||'',sales=false,pending=null,activeRequest=0,lastFocus=null;
 const norm=s=>String(s||'').toLocaleLowerCase('ru').replaceAll('ё','е');
 const money=n=>n==null?'Цена недоступна':new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:0}).format(n/100);
-async function api(path,method='GET',data){let headers={};if(token)headers.Authorization='Bearer '+token;if(data!==undefined)headers['Content-Type']='application/json';let r=await fetch(API+'/api'+path,{method,headers,...(data===undefined?{}:{body:JSON.stringify(data)})});let d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка запроса');return d}
+async function api(path,method='GET',data){let headers={};if(token)headers.Authorization='Bearer '+token;if(data!==undefined)headers['Content-Type']='application/json';let r=await fetch(API+'/api'+path,{method,headers,...(data===undefined?{}:{body:JSON.stringify(data)})});let d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||'Ошибка запроса'),{status:r.status});return d}
 function node(tag,text,cls){let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function button(text,fn,cls='btn'){let b=node('button',text,cls);b.type='button';b.onclick=fn;return b}
 function modal(title){lastFocus=document.activeElement;$('dialogTitle').textContent=title;$('dialogBody').replaceChildren();$('overlay').hidden=false;$('close').focus();return $('dialogBody')}
@@ -290,8 +290,8 @@ async function profile(){
  if(!orders.length)box.append(node('p','Заказов пока нет','muted'));
  let names={awaiting_payment:'Ожидает оплаты',paid:'Оплачен',processing:'В обработке',delivered:'Выполнен'};
  for(let o of orders){let card=node('div',null,'order');card.append(node('strong',o.product_name),node('p',money(o.amount)+' · '+(names[o.status]||o.status)));if(o.result){try{let r=JSON.parse(o.result);if(r.code)card.append(node('p','Код: '+r.code,'result'));if(r.esim)card.append(node('p',JSON.stringify(r.esim,null,2),'result'))}catch{}}box.append(card)}
- box.append(button('Обновить заказы',profile),button('Выйти',async()=>{try{await api('/logout','POST')}finally{token='';sessionStorage.removeItem('market_token');accountLabel('Войти');close()}}))
- }catch{token='';sessionStorage.removeItem('market_token');accountLabel('Войти');auth(false)}
+ box.append(button('Обновить заказы',profile),button('Выйти',async()=>{try{await api('/logout','POST')}finally{token='';sessionStorage.removeItem('market_token');accountLabel('Кабинет');close()}}))
+ }catch(e){if(e.status===401){token='';sessionStorage.removeItem('market_token');accountLabel('Кабинет');auth(false)}else{box.replaceChildren(node('p','Не удалось загрузить кабинет'),button('Повторить',profile))}}
 }
 $('account').onclick=()=>token?profile():auth(false);
 
@@ -416,7 +416,7 @@ const categorySnapshot=[{"id":1,"name":"Telegram Звезды","parent_id":null,
  cats=categorySnapshot;renderStore();
  let id=Number(location.hash.split('/')[1]);if(id&&byId(id))select(byId(id));else showCatalog();
  try{let config=await api('/config');sales=config.sales}catch{}
- if(token){try{await api('/me');accountLabel('Кабинет')}catch{token='';sessionStorage.removeItem('market_token')}}
+ if(token){try{await api('/me');accountLabel('Кабинет')}catch(e){if(e.status===401){token='';sessionStorage.removeItem('market_token')}}}
  try{let latest=await api('/categories');if(JSON.stringify(latest)!==JSON.stringify(cats)){cats=latest;if(!$('catalogMenu').hidden)renderMenu();if(!selected)showCatalog()}}
  catch{/* Keep the last published catalog available. */}
 })();
