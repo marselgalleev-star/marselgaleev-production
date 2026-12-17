@@ -284,6 +284,35 @@ body.account-view #showcase,body.account-view #topup,body.account-view #catalogS
 .market-cover.telegram-cover .cover-visual{background:linear-gradient(135deg,#29b6ee,#0877c0)!important}
 .market-cover.telegram-cover .cover-visual img{object-fit:contain}
 @media(max-width:600px){.menu-section-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.menu-item .menu-cover{width:43px!important;height:36px!important}.menu-section-title{font-size:15px}}
+
+/* sidebar-catalog-v19 */
+.menu-panel{padding:18px!important;max-height:76vh!important;overflow:auto!important}
+.menu-panel .menu-head{margin-bottom:14px}
+.menu-layout{display:grid;grid-template-columns:clamp(170px,23%,290px) minmax(0,1fr);gap:24px;align-items:start}
+.menu-layout .menu-filter{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;margin:0;padding:0;overflow:visible}
+.menu-nav-item{display:flex;align-items:center;text-align:left;gap:10px;border:0;background:transparent;color:#253044;border-radius:12px;padding:12px 10px;font-size:15px;font-weight:550;min-height:44px}
+.menu-nav-item.chosen,.menu-nav-item:hover{background:#e9eef5}
+.menu-nav-icon{display:grid;place-items:center;flex:none}
+.menu-nav-item i{font-style:normal;font-size:22px;color:#758399;margin-left:auto}
+.menu-layout .menu-grid{margin:0!important;min-width:0}
+.menu-layout .menu-section-title{font-size:clamp(20px,2.4vw,32px);font-weight:750;margin:0 0 16px}
+.menu-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:18px 12px}
+.menu-tile{border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;color:#171c24;text-align:center;font-size:13px;font-weight:550}
+.menu-tile .menu-cover{width:100%!important;height:auto!important;aspect-ratio:1!important;display:block!important;position:relative;overflow:hidden;padding:0!important;border-radius:14px!important}
+.menu-tile .menu-cover .cover-art{display:block!important;width:100%;height:100%;aspect-ratio:1!important;background:var(--keyart) center/cover no-repeat!important}
+.menu-tile .menu-cover .cover-visual{display:flex!important;width:100%!important;height:100%!important;aspect-ratio:1!important;padding:10px!important;align-items:center;justify-content:center}
+.menu-tile .menu-cover.has-keyart .cover-visual{display:none!important}
+.menu-tile .menu-cover .cover-visual img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain;background:none!important;padding:0!important}
+.menu-tile-name{overflow-wrap:anywhere;line-height:1.25}
+@media(max-width:720px){
+ .menu-panel{padding:10px!important;max-height:75vh!important}
+ .menu-layout{grid-template-columns:1fr;gap:14px}
+ .menu-layout .menu-filter{position:static;flex-direction:row;overflow-x:auto;gap:5px}
+ .menu-nav-item{white-space:nowrap;min-height:36px;font-size:12px;padding:7px 9px;gap:4px}
+ .menu-nav-item i,.menu-nav-icon{display:none}
+ .menu-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+ .menu-tile{font-size:12px}
+}
 </style></head><body>
 <header class="store-head"><div class="head-inner">
 <div class="utility"><span>🇷🇺 &nbsp;Рубли (RUB) · Русский</span><span>Цифровой маркет</span></div>
@@ -360,7 +389,7 @@ body.account-view #showcase,body.account-view #topup,body.account-view #catalogS
 </svg></b><span>Кабинет</span></button></div></div>
 <nav id="quickNav" class="quick-nav" aria-label="Быстрые категории"></nav>
 <div id="profileMenu" hidden aria-label="Профиль"></div>
-<div id="catalogMenu" class="menu-panel" hidden><div class="menu-head"><h2>Каталог</h2><button id="menuClose" class="btn" aria-label="Закрыть каталог">×</button></div><div id="menuFilter" class="menu-filter"></div><div id="menuGrid" class="menu-grid"></div></div>
+<div id="catalogMenu" class="menu-panel" hidden><div class="menu-head"><h2>Каталог</h2><button id="menuClose" class="btn" aria-label="Закрыть каталог">×</button></div><div class="menu-layout"><nav id="menuFilter" class="menu-filter" aria-label="Разделы каталога"></nav><div id="menuGrid" class="menu-grid"></div></div></div>
 </div></header>
 <main class="shop">
 <section id="accountView" hidden></section>
@@ -607,24 +636,27 @@ let menuGroup='Все товары';
 function closeMenu(){ $('catalogMenu').hidden=true;$('catalogBtn').setAttribute('aria-expanded','false') }
 function renderMenu(){
  let filters=$('menuFilter'),grid=$('menuGrid');filters.replaceChildren();grid.replaceChildren();
- for(let g of groups)filters.append(button(g,()=>{menuGroup=g;renderMenu()},'chip'+(g===menuGroup?' chosen':'')));
- let roots=cats.filter(c=>c.parent_id==null).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
- for(let g of groups.filter(x=>x!=='Все товары'&&(menuGroup==='Все товары'||x===menuGroup))){
-  let entries=roots.filter(c=>groupOf(c)===g);if(!entries.length)continue;
-  let section=node('section','','menu-section'),head=node('h3',g,'menu-section-title'),items=node('div','','menu-section-items');
-  head.append(node('small',String(entries.length)));section.append(head,items);
-  for(let c of entries){let b=button('',()=>{closeMenu();jumpCatalog(c)},'menu-item');
-   let thumb=node('span','','menu-cover');decorateCover(thumb,c.name,c.logo,c.id);b.append(thumb);
-   b.append(node('span',c.name));items.append(b)
-  }
-  grid.append(section)
+ let icons={'Игры':'gamepad-2','Подписки':'sparkles','Пополнения':'wallet-cards','Подарочные карты':'gift','eSIM':'smartphone','Другое':'grid-2x2','Все товары':'grid-2x2'};
+ for(let g of groups){
+  let b=button('',()=>{menuGroup=g;renderMenu()},'menu-nav-item'+(g===menuGroup?' chosen':''));
+  b.setAttribute('aria-current',g===menuGroup?'true':'false');
+  let icon=node('span','','menu-nav-icon');icon.innerHTML=lucide[icons[g]]||lucide['grid-2x2'];
+  b.append(icon,node('span',g),node('i','›'));filters.append(b)
+ }
+ let roots=cats.filter(c=>c.parent_id==null&&(menuGroup==='Все товары'||groupOf(c)===menuGroup)).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ let title=node('h3',menuGroup==='Игры'?'Игры и игровые сервисы':menuGroup,'menu-section-title');
+ let items=node('div','','menu-tiles');grid.append(title,items);
+ for(let c of roots){
+  let b=button('',()=>{closeMenu();jumpCatalog(c)},'menu-tile');
+  let thumb=node('span','','menu-cover');decorateCover(thumb,c.name,c.logo,c.id);
+  b.append(thumb,node('span',c.name,'menu-tile-name'));items.append(b)
  }
 }
 
 $('catalogBtn').setAttribute('aria-expanded','false');
-$('catalogBtn').onclick=()=>{if(!$('catalogMenu').hidden){closeMenu();return}menuGroup='Все товары';renderMenu();$('catalogMenu').hidden=false;$('catalogBtn').setAttribute('aria-expanded','true')};
+$('catalogBtn').onclick=()=>{if(!$('catalogMenu').hidden){closeMenu();return}menuGroup='Игры';renderMenu();$('catalogMenu').hidden=false;$('catalogBtn').setAttribute('aria-expanded','true')};
 $('menuClose').onclick=closeMenu;
-document.addEventListener('click',e=>{if(!e.target.closest('#catalogMenu')&&!e.target.closest('#catalogBtn'))closeMenu()});
+document.addEventListener('click',e=>{if(!e.composedPath().some(el=>el.id==='catalogMenu'||el.id==='catalogBtn'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 $('footerAccount').onclick=e=>{e.preventDefault();token?profile():auth(false)};
 $('home').onclick=e=>{e.preventDefault();closeMenu();selected=null;group='Все товары';$('catSearch').value='';history.replaceState(null,'',location.pathname);showCatalog();window.scrollTo({top:0,behavior:'smooth'})};
