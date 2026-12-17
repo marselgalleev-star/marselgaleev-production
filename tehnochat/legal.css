@@ -1,0 +1,6 @@
+body{margin:0;background:#f3f7ff;color:#132345;font:17px/1.65 system-ui,sans-serif}
+main{max-width:850px;margin:40px auto;padding:32px;background:white;border:1px solid #d5e3ff;border-radius:22px}
+nav,footer{max-width:850px;margin:20px auto;padding:0 20px;display:flex;gap:18px;flex-wrap:wrap}
+a{color:#174dc1}h1,h2{line-height:1.2;color:#102660}h1{font-size:clamp(28px,5vw,44px)}h2{margin-top:2em}
+table{border-collapse:collapse;display:block;overflow:auto}td,th{padding:9px;border:1px solid #cbd9ee}
+@media(max-width:600px){main{margin:12px;padding:20px}}
