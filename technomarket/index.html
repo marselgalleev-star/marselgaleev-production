@@ -256,6 +256,17 @@ body.account-view #showcase,body.account-view #topup,body.account-view #catalogS
  content:none!important;display:none!important
 }
 .market-cover .cover-visual{border:0!important;box-shadow:none!important}
+
+/* wide-game-covers-v16 */
+.category-grid .game-cover{grid-column:span 2}
+.game-cover.market-cover .cover-art,.game-cover.market-cover .cover-visual{aspect-ratio:2.15!important}
+#featured .game-cover{width:clamp(270px,27vw,380px)}
+#featured{grid-auto-columns:auto}
+#featured .feature-card:not(.game-cover){width:clamp(170px,19vw,250px)}
+@media(max-width:720px){
+ #featured .game-cover{width:70vw}
+ #featured .feature-card:not(.game-cover){width:44vw}
+}
 </style></head><body>
 <header class="store-head"><div class="head-inner">
 <div class="utility"><span>🇷🇺 &nbsp;Рубли (RUB) · Русский</span><span>Цифровой маркет</span></div>
@@ -407,7 +418,7 @@ function decorateCover(el,name,logo,id){
 
 function renderCats(list){
  let el=$('cats');el.replaceChildren();for(let c of list.sort((a,b)=>a.name.localeCompare(b.name,'ru'))){
-  let b=button('',()=>select(c),'category-tile');decorateCover(b,c.name,c.logo,c.id);
+  let b=button('',()=>select(c),'category-tile');if(groupOf(ancestors(c)[0]||c)==='Игры')b.classList.add('game-cover');decorateCover(b,c.name,c.logo,c.id);
   let count=cats.filter(x=>x.parent_id===c.id).length;
   let foot=node('span','','cover-foot'),label=node('span','','cover-label');label.append(node('strong',c.name));if(count)label.append(node('small','Подразделы: '+count));foot.append(label,node('i','→'));b.append(foot);el.append(b)
  }
@@ -502,7 +513,7 @@ function renderStore(){
  for(let id of quickIds){let c=byId(id);if(c){let b=button('',()=>jumpCatalog(c));let i=node('span');i.innerHTML=lucide[({1:'sparkles',85:'gamepad-2',19:'monitor',40:'gamepad-2',44:'gamepad-2',11:'gift',2:'wallet-cards',398:'smartphone'})[id]]||lucide['grid-2x2'];b.append(i,document.createTextNode('  '+c.name.replace(' Пополнение баланса','').replace(' игры','')));quick.append(b)}}
  let feature=$('featured');feature.replaceChildren();
  for(let [i,id] of featuredIds.entries()){let c=byId(id);if(!c)continue;
-  let b=button('',()=>jumpCatalog(c),'feature-card');decorateCover(b,c.name,c.logo,c.id);
+  let b=button('',()=>jumpCatalog(c),'feature-card');if(groupOf(ancestors(c)[0]||c)==='Игры')b.classList.add('game-cover');decorateCover(b,c.name,c.logo,c.id);
   let foot=node('span','','cover-foot');foot.append(node('strong',c.name.replace(' игры','')),node('i','→'));b.append(foot);feature.append(b)
  }
  renderTop()
